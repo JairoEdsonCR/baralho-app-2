@@ -2,7 +2,18 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Baralho Detalhado</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Baralho Aleatório</title>
+
+<!-- Ícones (ESSENCIAL para não ficar branco) -->
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
+<!-- Manifest PWA -->
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#04331e">
 
 <style>
     body {
@@ -67,7 +78,6 @@
         color: #000;
     }
 
-    /* Verso da carta */
     .back {
         background: repeating-linear-gradient(
             45deg,
@@ -86,6 +96,7 @@
     }
 </style>
 </head>
+
 <body>
 
 <div class="card back" id="card">
@@ -124,6 +135,11 @@
     }
 
     card.addEventListener("click", gerarCarta);
+
+    /* Service Worker */
+    if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js");
+    }
 </script>
 
 </body>
